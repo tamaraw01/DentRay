@@ -29,6 +29,12 @@ export async function POST(request: Request) {
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "Berkas gambar tidak ditemukan." }, { status: 400 });
   }
+  if (!["image/jpeg", "image/png"].includes(file.type)) {
+    return NextResponse.json({ error: "File harus berupa gambar JPEG atau PNG." }, { status: 415 });
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    return NextResponse.json({ error: "Ukuran file maksimal 8 MB." }, { status: 413 });
+  }
 
   try {
     // Runs server-to-server (no browser CORS), then returns the parsed result.

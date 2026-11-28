@@ -5,12 +5,20 @@ from typing import Any
 from app.core.config import settings
 
 MODEL_MISSING_MESSAGE = (
-    "Model DentRay belum ditemukan. Letakkan file dentray_unet_model.keras di backend/models/."
+    "Model DentRay belum tersedia (file tidak ada atau hanya pointer Git LFS). "
+    "Letakkan file dentray_unet_model.keras di backend/models/ atau set MODEL_PATH."
 )
 
 
+LFS_POINTER_PREFIX = b"version https://git-lfs"
+
+
 def _is_valid_model_file(path: Path) -> bool:
-    return path.exists() and path.is_file() and path.stat().st_size > 0
+    if not (path.is_file() and path.stat().st_size > 0):
+        return False
+    # A Git LFS pointer (~130 bytes of text) is not a model; treat it as missing.
+    with path.open("rb") as handle:
+        return not handle.read(len(LFS_POINTER_PREFIX)).startswith(LFS_POINTER_PREFIX)
 
 
 def get_preferred_model_path() -> Path | None:

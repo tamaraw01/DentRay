@@ -24,8 +24,11 @@ training model.
 app.py
 requirements.txt
 README.md
-dentray_unet_model.keras
+models/dentray_unet_model.keras
 ```
+
+Bobot model tidak ikut di repository sumber (hanya pointer Git LFS). Tanpa file model
+asli, `/predict` mengembalikan error "Model DentRay belum tersedia".
 
 ## Deploy ke Hugging Face Spaces
 
@@ -115,6 +118,8 @@ backend utama.
 - Free Space dapat tidur saat tidak digunakan. Request pertama dapat mengalami cold start.
 - Gunakan Space publik agar frontend Vercel dapat memanggil API tanpa token.
 - Source code dan model pada Space publik dapat dilihat dan di-clone oleh publik.
-- Gambar diproses untuk inference dan tidak disimpan permanen oleh kode DentRay.
+- Kode DentRay tidak menyimpan gambar, tetapi Gradio menyalin file upload ke direktori
+  cache sementara Space. `app.py` memakai `delete_cache=(3600, 3600)` sehingga file cache
+  berumur lebih dari 1 jam dihapus (belum diuji di Space nyata).
 - Hasil merupakan skrining awal dan bukan pengganti pemeriksaan dokter gigi.
 

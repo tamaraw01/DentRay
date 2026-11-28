@@ -10,7 +10,7 @@ DentRay bukan diagnosis dokter. Hasil perlu dikonfirmasi melalui pemeriksaan dok
 - Backend produksi: Hugging Face Spaces, Gradio, TensorFlow/Keras
 - Backend fallback: FastAPI
 - Auth dan data: Supabase
-- Model: U-Net segmentasi karies yang sudah dilatih dari notebook
+- Model: U-Net segmentasi karies (bobot tidak disertakan di repo ini; lihat bagian Model U-Net)
 
 ## Struktur Utama
 
@@ -81,10 +81,35 @@ dan `NEXT_PUBLIC_AI_BACKEND_URL` tersedia, frontend memakai Hugging Face Gradio.
 
 ## Model U-Net
 
-Model produksi Hugging Face berada di:
+Bobot model tidak ikut di repository ini:
 
-```text
-hf-dentray-backend/models/dentray_unet_model.keras
+- `hf-dentray-backend/models/dentray_unet_model.keras` hanya berisi pointer Git LFS
+  (sekitar 130 byte, menunjuk objek sekitar 124 MB). Objek LFS-nya tidak tersedia di
+  clone ini.
+- `backend/models/dentray_unet_model.keras` tidak ada sama sekali.
+
+Notebook training, data latih, dan hasil evaluasi (misalnya Dice/IoU) juga tidak ada di
+repository, sehingga asal-usul dan kinerja model belum bisa diverifikasi. Tidak ada klaim
+akurasi klinis.
+
+Tanpa file model asli, kedua backend gagal secara eksplisit, tidak diam-diam memakai
+fallback:
+
+- FastAPI: `GET /health` mengembalikan `status: model_missing`, dan `POST /predict`
+  mengembalikan HTTP 503 dengan pesan bahwa model belum tersedia.
+- Gradio: `/predict` mengembalikan error "Model DentRay belum tersedia".
+
+Pointer LFS diperlakukan sama dengan file yang tidak ada. Untuk menjalankan inference,
+letakkan file `.keras` asli di `backend/models/` (atau set `MODEL_PATH`) dan di
+`hf-dentray-backend/models/`. Aplikasi tidak melakukan training; backend hanya memuat
+model dengan `compile=False`.
+
+Tes backend FastAPI berjalan tanpa model asli (model diganti stub):
+
+```bash
+cd backend
+uv venv .venv && uv pip install -p .venv/bin/python fastapi==0.115.6 python-multipart==0.0.20 numpy==2.0.2 pillow==11.1.0 pydantic-settings==2.7.1 httpx pytest
+.venv/bin/python -m pytest -q tests
 ```
 
 FastAPI fallback mencari model di path berikut. File ini tidak ada di repository, jadi
@@ -94,10 +119,7 @@ salin model ke sana sebelum menjalankan `backend/`:
 backend/models/dentray_unet_model.keras
 ```
 
-Aplikasi tidak melakukan training model. Backend hanya memuat model `.keras` dengan
-`compile=False` untuk inference segmentasi karies.
-
-Ukuran model saat ini sekitar 124 MB, sehingga file harus disimpan menggunakan Git LFS jika repository dipush ke GitHub:
+Ukuran model saat ini sekitar 124 MB, sehingga jika disimpan di GitHub gunakan Git LFS:
 
 ```bash
 git lfs install
@@ -146,6 +168,10 @@ Tabel:
 - `scan_results`
 
 RLS sudah disiapkan agar user hanya membaca dan menulis data miliknya sendiri.
+
+Catatan privasi: foto asli tidak disimpan, tetapi gambar overlay (foto gigi yang diberi
+lapisan merah, dalam bentuk data URL) disimpan di `scan_results.overlay_image_url`. Tanpa
+Supabase, overlay disimpan di `localStorage` browser. Overlay tetap berisi foto pengguna.
 
 SQL schema yang perlu dijalankan:
 

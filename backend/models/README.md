@@ -1,13 +1,13 @@
 # DentRay Model Files
 
-Replace the placeholder model files in this directory with the trained U-Net artifact exported from the notebook.
+The trained U-Net weights are not included in this repository.
 
-Required primary model:
+Expected file:
 
 ```text
 dentray_unet_model.keras
 ```
 
-The `.h5` file is not used when it is empty.
-
-The backend does not train models. It only loads the trained `.keras` model for inference.
+Without it (or with only a Git LFS pointer), `GET /health` reports `model_missing` and
+`POST /predict` returns HTTP 503. The backend does not train models; it only loads the
+`.keras` file for inference.

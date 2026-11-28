@@ -136,25 +136,6 @@ export async function checkImageQuality(
     )
   );
 
-  // Temporary debug logging to help diagnose image quality rejections
-  // eslint-disable-next-line no-console
-  console.log(
-    "[DentRay] Image quality check:",
-    {
-      width,
-      height,
-      shortSide: Math.min(width, height),
-      MIN_SHORT_SIDE,
-      brightness: Math.round(brightness * 10) / 10,
-      contrast: Math.round(contrast * 10) / 10,
-      blurScore: Math.round(blurScore * 10) / 10,
-      issues: finalIssues,
-      blockingIssues,
-      score,
-      ok: blockingIssues.length === 0
-    }
-  );
-
   return {
     blurScore: Math.round(blurScore * 10) / 10,
     brightness: Math.round(brightness * 10) / 10,

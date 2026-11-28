@@ -157,3 +157,12 @@ grant usage on schema public to authenticated;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.scan_sessions to authenticated;
 grant select, insert, update, delete on public.scan_results to authenticated;
+
+create index if not exists idx_scan_sessions_user_created
+  on public.scan_sessions (user_id, created_at desc);
+
+create index if not exists idx_scan_results_session_created
+  on public.scan_results (session_id, created_at asc);
+
+create index if not exists idx_scan_results_user_id
+  on public.scan_results (user_id);

@@ -13,24 +13,36 @@ IMAGE_SIZE = (512, 512)
 MASK_THRESHOLD = 0.5
 OVERLAY_COLOR = (239, 68, 68)
 OVERLAY_ALPHA = 0.42
-MODEL_PATH = Path(__file__).resolve().parent / "dentray_unet_model.keras"
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_CANDIDATES = (
+    BASE_DIR / "models" / "dentray_unet_model.keras",
+    BASE_DIR / "dentray_unet_model.keras",
+)
+LFS_POINTER_PREFIX = b"version https://git-lfs"
 
 DISCLAIMER = (
     "Hasil ini adalah skrining awal dan bukan pengganti pemeriksaan dokter gigi."
 )
 
 
+def _is_valid_model_file(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size == 0:
+        return False
+    return path.read_bytes()[: len(LFS_POINTER_PREFIX)] != LFS_POINTER_PREFIX
+
+
 @lru_cache(maxsize=1)
 def load_dentray_model() -> Any:
-    if not MODEL_PATH.exists() or not MODEL_PATH.is_file() or MODEL_PATH.stat().st_size == 0:
+    model_path = next((p for p in MODEL_CANDIDATES if _is_valid_model_file(p)), None)
+    if model_path is None:
         raise FileNotFoundError(
-            "Model DentRay belum ditemukan. Letakkan dentray_unet_model.keras "
-            "sejajar dengan app.py (di root repo)."
+            "Model DentRay belum tersedia (file tidak ada atau hanya pointer Git LFS). "
+            "Letakkan dentray_unet_model.keras di folder models/ atau root Space."
         )
 
     from tensorflow.keras.models import load_model
 
-    return load_model(MODEL_PATH, compile=False)
+    return load_model(model_path, compile=False)
 
 
 def preprocess_image(image: Image.Image) -> tuple[Image.Image, np.ndarray]:
@@ -138,7 +150,8 @@ SPACE_CSS = """
 }
 """
 
-with gr.Blocks(title="DentRay AI Backend") as demo:
+# Delete cached uploads (dental photos) older than 1 hour, checked hourly.
+with gr.Blocks(title="DentRay AI Backend", delete_cache=(3600, 3600)) as demo:
     gr.Markdown(
         """
         # DentRay AI Backend

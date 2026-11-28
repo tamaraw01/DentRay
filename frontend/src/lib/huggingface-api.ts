@@ -1,9 +1,6 @@
 import { Client, handle_file } from "@gradio/client";
 
-import {
-  getGradioImageSource,
-  parseDentRayGradioResponse
-} from "@/lib/dentray-api";
+import { parseDentRayGradioResponse } from "@/lib/dentray-api";
 import type { PredictionResponse } from "@/types/prediction";
 
 type CachedClient = {
@@ -77,25 +74,9 @@ export async function predictWithHuggingFace(file: File, source: string): Promis
     const result = await client.predict<unknown[]>("/predict", [handle_file(file)]);
     const prediction = parseDentRayGradioResponse(result);
 
-    if (process.env.NODE_ENV === "development") {
-      const data = Array.isArray(result.data) ? result.data : [result.data];
-      const jsonCandidate = data.at(-1);
-      let parsedJson = jsonCandidate;
-      if (typeof jsonCandidate === "string") {
-        try {
-          parsedJson = JSON.parse(jsonCandidate) as unknown;
-        } catch {
-          parsedJson = null;
-        }
-      }
-
-      console.log("[DentRay] Gradio result.data", result.data);
-      console.log("[DentRay] Parsed JSON", parsedJson);
-      console.log("[DentRay] Overlay source", prediction.overlay || getGradioImageSource(data[0]));
-    }
-
     return prediction;
   } catch (error) {
+    cachedClient = null;
     console.error("[DentRay] predict error:", error);
 
     if (error instanceof Error && error.message === unreadableResultMessage) {
