@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export const appNavItems = [
   { href: "/app", icon: "home", label: "Beranda", mobileLabel: "Beranda" },
-  { href: "/app/scan", icon: "scan", label: "Skrining", mobileLabel: "Scan" },
+  { href: "/app/scan", icon: "scan", label: "Skrining", mobileLabel: "Skrining" },
   { href: "/app/history", icon: "history", label: "Riwayat", mobileLabel: "Riwayat" },
   { href: "/app/profile", icon: "profile", label: "Profil", mobileLabel: "Profil" }
 ] as const;
@@ -68,20 +68,22 @@ export function BottomNavigation({ pathname }: BottomNavigationProps) {
             <Link
               aria-current={isActive ? "page" : undefined}
               aria-label={item.label}
-              className="flex items-center justify-center py-1 focus-visible:outline-none"
+              className={cn(
+                "flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[0.65rem] font-medium leading-none focus-visible:outline-none",
+                isActive ? "text-clinical-700" : "text-slate-500"
+              )}
               href={item.href}
               key={item.href}
             >
               <span
                 className={cn(
-                  "flex h-11 w-11 items-center justify-center rounded-[1.05rem] transition-all duration-200 ease-out",
-                  isActive
-                    ? "scale-[1.18] bg-clinical-600 text-white shadow-[0_10px_22px_rgba(11,124,255,0.32)]"
-                    : "text-slate-400"
+                  "flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
+                  isActive ? "bg-clinical-50" : "bg-transparent"
                 )}
               >
                 <AppNavIcon name={item.icon} />
               </span>
+              <span>{item.mobileLabel}</span>
             </Link>
           );
         })}

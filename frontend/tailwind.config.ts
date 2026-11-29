@@ -16,23 +16,23 @@ const config: Config = {
       },
       colors: {
         clinical: {
-          50: "#f2faff",
-          100: "#dff4ff",
-          200: "#b8eaff",
-          300: "#77dcff",
-          400: "#16d4ff",
-          500: "#0aaee8",
-          600: "#0b7cff",
-          700: "#075fd1",
-          800: "#0a4fa8",
-          900: "#062a55"
+          50: "var(--accent-50)",
+          100: "var(--accent-100)",
+          200: "var(--accent-200)",
+          300: "var(--accent-300)",
+          400: "var(--accent-400)",
+          500: "var(--accent-500)",
+          600: "var(--accent-600)",
+          700: "var(--accent-700)",
+          800: "var(--accent-800)",
+          900: "var(--accent-900)"
         },
         slateInk: "#0b1830",
         medNavy: "#061124"
       },
       boxShadow: {
-        clinical: "0 24px 70px rgba(11, 124, 255, 0.14)",
-        glow: "0 18px 50px rgba(22, 212, 255, 0.20)"
+        clinical: "var(--elev-3)",
+        glow: "0 12px 30px rgba(37, 99, 235, 0.16)"
       }
     }
   },

@@ -26,7 +26,7 @@ export function Navbar() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <LinkButton className="hidden lg:inline-flex" href="/login">
+          <LinkButton className="hidden lg:inline-flex" href="/app/scan">
             Mulai Skrining
           </LinkButton>
         </div>

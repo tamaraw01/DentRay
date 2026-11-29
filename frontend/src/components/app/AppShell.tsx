@@ -61,38 +61,40 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <div className="min-h-screen px-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-4 sm:px-5 md:pb-8">
       <UserContext.Provider value={user}>
-        <div className="mx-auto grid max-w-6xl gap-4 sm:gap-5 lg:grid-cols-[76px_minmax(0,1fr)]">
-          <aside className="sticky top-5 hidden h-[calc(100vh-2.5rem)] flex-col items-center justify-between rounded-[1.75rem] bg-white px-2.5 py-5 shadow-[0_4px_20px_rgba(15,23,42,0.07)] lg:flex">
-            <Link aria-label="DentRay beranda" href="/app">
-              <BrandLogo size="sm" />
-            </Link>
+        <div className="mx-auto grid max-w-6xl gap-4 sm:gap-5 lg:grid-cols-[224px_minmax(0,1fr)]">
+          <aside className="sticky top-5 hidden h-[calc(100vh-2.5rem)] flex-col justify-between rounded-2xl border border-slate-200/70 bg-white p-4 shadow-[var(--elev-1)] lg:flex">
+            <div>
+              <Link aria-label="DentRay beranda" className="flex items-center gap-3 px-2 py-2" href="/app">
+                <BrandLogo size="sm" />
+                <span className="text-sm font-bold text-slate-900">DentRay</span>
+              </Link>
 
-            <nav className="flex flex-col gap-3">
-              {appNavItems.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    aria-label={item.label}
-                    className={`flex h-11 w-11 items-center justify-center rounded-[0.875rem] transition-all ${
-                      isActive
-                        ? "bg-clinical-600 text-white shadow-[0_8px_20px_rgba(11,124,255,0.24)]"
-                        : "text-slate-400 hover:bg-slate-50 hover:text-slate-700"
-                    }`}
-                    href={item.href}
-                    key={item.href}
-                    title={item.label}
-                  >
-                    <AppNavIcon name={item.icon} />
-                  </Link>
-                );
-              })}
-            </nav>
+              <nav aria-label="Navigasi aplikasi" className="mt-8 flex flex-col gap-1">
+                {appNavItems.map((item) => {
+                  const isActive = item.href === "/app" ? pathname === item.href : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      aria-current={isActive ? "page" : undefined}
+                      className={`relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none ${
+                        isActive
+                          ? "bg-clinical-50 text-clinical-700"
+                          : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+                      }`}
+                      href={item.href}
+                      key={item.href}
+                    >
+                      <AppNavIcon name={item.icon} />
+                      <span>{item.label}</span>
+                      {isActive && <span aria-hidden="true" className="absolute right-3 h-1.5 w-1.5 rounded-full bg-clinical-600" />}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
 
             <button
-              aria-label="Keluar"
-              className="flex h-11 w-11 items-center justify-center rounded-[0.875rem] text-slate-400 transition-all hover:bg-red-50 hover:text-red-500"
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none"
               onClick={handleLogout}
-              title="Keluar"
               type="button"
             >
               <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -100,6 +102,7 @@ export function AppShell({ children }: AppShellProps) {
                 <path d="M14 8l4 4-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
                 <path d="M8 12h10" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
               </svg>
+              <span>Keluar</span>
             </button>
           </aside>
 

@@ -5,16 +5,16 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useDentRayUser } from "@/components/app/AppShell";
 import { DentRayMascot } from "@/components/mascot/DentRayMascot";
+import { LinkButton } from "@/components/ui/Button";
 import { Glyph } from "@/components/ui/Glyph";
 import { IconBadge, type BadgeTone } from "@/components/ui/IconBadge";
 import { listScanSessions } from "@/lib/scan-storage";
 import type { ScanSessionSummary } from "@/types/scan";
 
-const actionLinks = [
-  { href: "/app/scan", label: "Mulai Skrining", icon: "scan", tone: "blue" },
-  { href: "/app/history", label: "Riwayat", icon: "history", tone: "green" },
+const shortcuts = [
   { href: "/how-it-works", label: "Cara Kerja", icon: "info", tone: "amber" },
-  { href: "/app/profile", label: "Profil Saya", icon: "profile", tone: "violet" }
+  { href: "/app/history", label: "Riwayat", icon: "history", tone: "green" },
+  { href: "/app/profile", label: "Profil", icon: "profile", tone: "violet" }
 ] as const;
 
 export function AppHome() {
@@ -33,31 +33,15 @@ export function AppHome() {
     const totalImages = sessions.reduce((sum, session) => sum + (session.total_images ?? 0), 0);
     const latest = sessions[0] ?? null;
     return [
-      {
-        icon: "scan",
-        tone: "blue" as BadgeTone,
-        label: "Total Skrining",
-        value: String(sessions.length)
-      },
-      {
-        icon: "photo",
-        tone: "green" as BadgeTone,
-        label: "Foto Dianalisis",
-        value: String(totalImages)
-      },
+      { icon: "scan", tone: "blue" as BadgeTone, label: "Total skrining", value: String(sessions.length) },
+      { icon: "photo", tone: "green" as BadgeTone, label: "Foto dianalisis", value: String(totalImages) },
       {
         icon: "calendar",
         tone: "amber" as BadgeTone,
-        label: "Skrining Terakhir",
+        label: "Terakhir",
         value: latest
           ? new Date(latest.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short" })
           : "–"
-      },
-      {
-        icon: "shield",
-        tone: "red" as BadgeTone,
-        label: "Status Akun",
-        value: "Aktif"
       }
     ] as const;
   }, [sessions]);
@@ -66,67 +50,54 @@ export function AppHome() {
 
   return (
     <div className="space-y-4">
-      {/* Greeting card — mascot is free to break out of the frame and overlap,
-          but stays click-through (pointer-events-none) and behind the text. */}
-      <section className="glass-card relative z-20 rounded-[2rem] px-5 py-6 sm:px-8 sm:py-8">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-3 sm:gap-4">
-          <div className="relative z-10 max-w-md">
-            <h1 className="text-[1.8rem] font-bold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-[2.7rem]">
-              Halo, {firstName}!
-            </h1>
-            <p className="mt-2 text-sm text-slate-500 sm:text-base">
-              Mari jaga senyum Anda hari ini.
-            </p>
+      <section className="glass-card relative overflow-hidden rounded-[1.75rem] px-5 pb-6 pt-6 sm:px-7 sm:pb-7">
+        <div className="relative z-10 max-w-[19rem] sm:max-w-md">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-clinical-600">Beranda</p>
+          <h1 className="mt-2 text-[1.7rem] font-bold leading-[1.1] tracking-[-0.04em] text-slate-950 sm:text-4xl">
+            Halo, {firstName}
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Satu foto gigi yang terang sudah cukup untuk mulai.
+          </p>
+        </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:mt-6 sm:grid-cols-2">
-              {actionLinks.map((item) => (
-                <Link
-                  className="group flex items-center gap-2.5 text-sm font-semibold text-slate-700 transition-colors hover:text-clinical-700"
-                  href={item.href}
-                  key={item.href}
-                >
-                  <IconBadge size="sm" tone={item.tone}>
-                    <Glyph name={item.icon} />
-                  </IconBadge>
-                  <span className="leading-tight">{item.label}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+        <DentRayMascot
+          animated
+          priority
+          className="pointer-events-none absolute -right-3 bottom-0 z-0"
+          size="lg"
+          sizeClassName="h-40 w-28 sm:h-56 sm:w-40"
+        />
 
-          {/* Portrait: mascot keeps its own column (no overlap with the text).
-              From sm up there is room to spare, so it grows huge and breaks
-              freely past the card edges. Always click-through + behind text. */}
-          <div className="relative z-0 w-28 self-stretch sm:w-20 lg:w-32">
-            <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 sm:-right-3 lg:-right-6">
-              <DentRayMascot
-                animated
-                priority
-                size="lg"
-                sizeClassName="h-40 w-28 sm:h-[23rem] sm:w-[17rem] lg:h-[31rem] lg:w-[23rem]"
-              />
-            </div>
-          </div>
+        <div className="relative z-10 mt-6 flex flex-col gap-2.5 sm:flex-row">
+          <LinkButton className="min-h-12 flex-1 rounded-2xl sm:flex-none sm:px-6" href="/app/scan">
+            Mulai Skrining
+          </LinkButton>
+          <LinkButton
+            className="min-h-12 flex-1 rounded-2xl sm:flex-none sm:px-6"
+            href="/app/history"
+            variant="secondary"
+          >
+            Riwayat
+          </LinkButton>
         </div>
       </section>
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {stats.map((stat) => (
-          <div className="glass-card rounded-[1.5rem] p-4 sm:p-5" key={stat.label}>
-            <IconBadge tone={stat.tone}>
+          <div className="glass-card rounded-2xl p-3.5 sm:p-4" key={stat.label}>
+            <IconBadge size="sm" tone={stat.tone}>
               <Glyph name={stat.icon} />
             </IconBadge>
-            <p className="mt-3.5 text-xs leading-snug text-slate-500">{stat.label}</p>
-            <p className="mt-1 text-2xl font-bold tracking-[-0.03em] text-slate-900">{stat.value}</p>
+            <p className="mt-3 text-[0.7rem] leading-snug text-slate-500">{stat.label}</p>
+            <p className="mt-0.5 text-xl font-bold tracking-[-0.03em] text-slate-900">{stat.value}</p>
           </div>
         ))}
       </div>
 
-      {/* Recent activity */}
       <section className="glass-card rounded-[1.75rem] p-5 sm:p-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-900">Aktivitas Terakhir</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-slate-900">Aktivitas terakhir</h2>
           {recent.length > 0 && (
             <Link className="text-xs font-semibold text-clinical-700 hover:text-clinical-600" href="/app/history">
               Lihat semua
@@ -135,26 +106,22 @@ export function AppHome() {
         </div>
 
         {recent.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">
-            Belum ada skrining.{" "}
-            <Link className="font-semibold text-clinical-700" href="/app/scan">
-              Mulai yang pertama
-            </Link>
-            .
+          <p className="mt-3 text-sm leading-6 text-slate-500">
+            Belum ada skrining. Hasil pertama Anda akan tampil di sini setelah analisis selesai.
           </p>
         ) : (
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-3.5 space-y-2">
             {recent.map((session) => (
               <li key={session.id}>
                 <Link
-                  className="flex items-center gap-3 rounded-[1.1rem] bg-slate-50/70 p-3 transition-colors hover:bg-slate-100/80"
+                  className="flex min-h-14 items-center gap-3 rounded-xl bg-slate-50/70 px-3 py-2.5 transition-colors hover:bg-slate-100/80"
                   href={`/app/history/${session.id}`}
                 >
-                  <IconBadge tone="blue">
+                  <IconBadge size="sm" tone="blue">
                     <Glyph name="scan" />
                   </IconBadge>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-slate-800">Sesi Skrining</p>
+                    <p className="truncate text-sm font-semibold text-slate-800">Sesi skrining</p>
                     <p className="truncate text-xs text-slate-500">
                       {new Date(session.created_at).toLocaleDateString("id-ID", {
                         day: "numeric",
@@ -171,6 +138,21 @@ export function AppHome() {
           </ul>
         )}
       </section>
+
+      <nav aria-label="Pintasan" className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        {shortcuts.map((item) => (
+          <Link
+            className="glass-card flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl p-3 text-center transition-colors hover:border-clinical-200"
+            href={item.href}
+            key={item.href}
+          >
+            <IconBadge size="sm" tone={item.tone}>
+              <Glyph name={item.icon} />
+            </IconBadge>
+            <span className="text-xs font-semibold leading-tight text-slate-700">{item.label}</span>
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

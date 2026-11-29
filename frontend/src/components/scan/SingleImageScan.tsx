@@ -11,7 +11,6 @@ import { ResultDashboard } from "@/components/result/ResultDashboard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Glyph } from "@/components/ui/Glyph";
-import { IconBadge } from "@/components/ui/IconBadge";
 import { ImageUpload } from "@/components/upload/ImageUpload";
 import { useImageQuality } from "@/hooks/useImageQuality";
 import { predictImage } from "@/lib/api";
@@ -132,12 +131,49 @@ export function SingleImageScan() {
     }
   }
 
+  const step = result ? 3 : isAnalyzing ? 3 : selectedImage ? 2 : pendingImage ? 2 : 1;
+  const steps = ["Ambil foto", "Tinjau", "Hasil"];
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <header className="px-1">
-        <h1 className="text-2xl font-bold tracking-[-0.03em] text-slate-950 sm:text-[1.7rem]">Skrining Gigi</h1>
-        <p className="mt-1 text-sm text-slate-500">Cukup satu foto gigi yang jelas.</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-clinical-600">Skrining</p>
+        <h1 className="mt-1.5 text-[1.7rem] font-bold leading-tight tracking-[-0.035em] text-slate-950">
+          Satu foto, satu hasil
+        </h1>
+        <p className="mt-1 text-sm leading-6 text-slate-500">Gigi terlihat jelas, cahaya cukup, tanpa bayangan.</p>
       </header>
+
+      <ol aria-label="Tahap skrining" className="flex items-center gap-2 px-1">
+        {steps.map((label, index) => {
+          const number = index + 1;
+          const isDone = number < step;
+          const isCurrent = number === step;
+          return (
+            <li className="flex min-w-0 flex-1 items-center gap-2" key={label}>
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold ${
+                  isDone
+                    ? "bg-clinical-600 text-white"
+                    : isCurrent
+                      ? "bg-clinical-100 text-clinical-700 ring-2 ring-clinical-500/40"
+                      : "bg-slate-100 text-slate-400"
+                }`}
+              >
+                {isDone ? "✓" : number}
+              </span>
+              <span
+                className={`truncate text-xs font-semibold ${
+                  isCurrent ? "text-slate-900" : "text-slate-400"
+                }`}
+              >
+                {label}
+              </span>
+              {number < steps.length && <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />}
+            </li>
+          );
+        })}
+      </ol>
 
       {!result && (
         <Card className="rounded-[1.75rem]">
@@ -149,16 +185,16 @@ export function SingleImageScan() {
             />
           ) : !selectedImage ? (
             <>
-              <div className="mb-5 grid gap-3 sm:grid-cols-2">
+              <div className="mb-4 grid grid-cols-2 gap-2 rounded-2xl bg-slate-100/80 p-1">
                 {inputOptions.map((option) => {
                   const isActive = mode === option.id;
                   return (
                     <button
                       aria-pressed={isActive}
-                      className={`flex items-center gap-3 rounded-[1.25rem] p-4 text-left transition-all ${
+                      className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors ${
                         isActive
-                          ? "bg-blue-50/70 text-slate-950 ring-2 ring-clinical-500/60"
-                          : "bg-slate-50 text-slate-600 hover:bg-slate-100/80"
+                          ? "bg-white text-slate-950 shadow-[var(--elev-1)]"
+                          : "text-slate-500 hover:text-slate-800"
                       }`}
                       key={option.id}
                       onClick={() => {
@@ -167,13 +203,8 @@ export function SingleImageScan() {
                       }}
                       type="button"
                     >
-                      <IconBadge tone={option.id === "camera" ? "blue" : "green"}>
-                        <Glyph name={option.id === "camera" ? "scan" : "photo"} />
-                      </IconBadge>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-bold">{option.title}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-slate-500">{option.body}</span>
-                      </span>
+                      <Glyph className="h-4 w-4" name={option.id === "camera" ? "scan" : "photo"} />
+                      <span>{option.title}</span>
                     </button>
                   );
                 })}
