@@ -53,6 +53,8 @@ export function AuthCard({ mode }: AuthCardProps) {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const active = content[mode];
+  const inputClass =
+    "mt-2 w-full rounded-[1.15rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-clinical-400 focus:bg-white focus:ring-4 focus:ring-clinical-100";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -115,7 +117,7 @@ export function AuthCard({ mode }: AuthCardProps) {
             <label className="block">
               <span className="text-sm font-semibold text-slate-700">Nama</span>
               <input
-                className="mt-2 w-full rounded-[1.15rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-clinical-400 focus:bg-white focus:ring-4 focus:ring-clinical-100"
+                className={inputClass}
                 onChange={(event) => setFullName(event.target.value)}
                 placeholder="Nama Anda"
                 required
@@ -126,7 +128,7 @@ export function AuthCard({ mode }: AuthCardProps) {
           <label className="block">
             <span className="text-sm font-semibold text-slate-700">Email</span>
             <input
-              className="mt-2 w-full rounded-[1.15rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-clinical-400 focus:bg-white focus:ring-4 focus:ring-clinical-100"
+              className={inputClass}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="nama@email.com"
               required
@@ -138,7 +140,7 @@ export function AuthCard({ mode }: AuthCardProps) {
             <label className="block">
               <span className="text-sm font-semibold text-slate-700">Password</span>
               <input
-                className="mt-2 w-full rounded-[1.15rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-clinical-400 focus:bg-white focus:ring-4 focus:ring-clinical-100"
+                className={inputClass}
                 minLength={6}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Minimal 6 karakter"
