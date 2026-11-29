@@ -20,7 +20,8 @@ export default function DisclaimerPage() {
     <Section
       eyebrow="Perhatian Medis"
       title="Catatan medis penting"
-      description="Baca sebelum menggunakan DentRay. Keamanan Anda prioritas kami."
+      description="Baca sebelum memakai DentRay."
+      headingLevel="h1"
     >
       <Card className="max-w-4xl rounded-2xl">
         <IconBadge tone="red">

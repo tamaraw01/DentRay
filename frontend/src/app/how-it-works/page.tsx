@@ -42,6 +42,7 @@ export default function HowItWorksPage() {
       eyebrow="Alur Skrining"
       title="Cara DentRay bekerja"
       description="Tiga langkah, satu hasil visual. Tidak perlu memasang apa pun."
+      headingLevel="h1"
     >
       <ol className="grid gap-4 md:grid-cols-3">
         {workflow.map((item, index) => (

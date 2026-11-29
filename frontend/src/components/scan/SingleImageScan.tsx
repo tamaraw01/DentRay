@@ -157,14 +157,14 @@ export function SingleImageScan() {
                     ? "bg-clinical-600 text-white"
                     : isCurrent
                       ? "bg-clinical-100 text-clinical-700 ring-2 ring-clinical-500/40"
-                      : "bg-slate-100 text-slate-400"
+                      : "bg-slate-100 text-slate-600"
                 }`}
               >
                 {isDone ? "✓" : number}
               </span>
               <span
                 className={`truncate text-xs font-semibold ${
-                  isCurrent ? "text-slate-900" : "text-slate-400"
+                  isCurrent ? "text-slate-900" : "text-slate-600"
                 }`}
               >
                 {label}

@@ -13,7 +13,8 @@ export default function AboutPage() {
     <Section
       eyebrow="Tentang Kami"
       title="Skrining gigi cerdas, dari satu foto"
-      description="DentRay membantu Anda melihat area gigi yang perlu diperhatikan — cepat, visual, dan tanpa pemasangan."
+      description="DentRay membantu Anda melihat area gigi yang perlu diperhatikan. Cepat, visual, tanpa pemasangan."
+      headingLevel="h1"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <Card className="rounded-2xl">

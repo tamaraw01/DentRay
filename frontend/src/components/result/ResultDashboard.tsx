@@ -62,7 +62,7 @@ export function ResultDashboard({ result, onReset }: ResultDashboardProps) {
           <div className="glass-card rounded-2xl p-4" key={fact.label}>
             <p className="text-xs text-slate-500">{fact.label}</p>
             <p className="mt-1 text-xl font-bold tracking-[-0.03em] text-slate-900">{fact.value}</p>
-            <p className="mt-0.5 text-[0.7rem] text-slate-400">{fact.note}</p>
+            <p className="mt-0.5 text-[0.7rem] text-slate-500">{fact.note}</p>
           </div>
         ))}
       </div>
